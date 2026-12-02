@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة المصطر | البوابة الرسمية لتنظيم الأعمال والكفاءات المهنية</title>
+    
+    <!-- Google Fonts: Cairo & Tajawal for formal Arabic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1E3A8A',
+                            900: '#0F172A',
+                            950: '#090D16'
+                        },
+                        gold: {
+                            500: '#D97706',
+                            600: '#B45309',
+                            100: '#FEF3C7'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F8FAFC;
+            color: #0F172A;
+        }
+        .official-pattern {
+            background-color: #0F172A;
+            background-image: radial-gradient(rgba(217, 119, 6, 0.14) 1px, transparent 1px),
+                              radial-gradient(rgba(30, 58, 138, 0.25) 1px, #0F172A 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-white">
+
+    <!-- Top Official Bar & Header -->
+    <header class="bg-navy-900 text-white border-b-4 border-amber-500 sticky top-0 z-40 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Identity -->
+                <div class="flex items-center gap-3.5 cursor-pointer" onclick="switchView('portal')">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-amber-600 flex items-center justify-center shadow-md border border-amber-300/30 shrink-0">
+                        <i class="fa-solid fa-compass-drafting text-2xl text-navy-950"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">المصطر</h1>
+                            <span class="hidden sm:inline-block text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full">البوابة الرسمية</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-300 font-medium">البوابة الرسمية لتنظيم الأعمال والكفاءات المهنية</p>
+                    </div>
+                </div>
+
+                <!-- Navigation / Admin Button -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button id="btn-back-portal" onclick="switchView('portal')" class="hidden items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold border border-slate-700 transition">
+                        <i class="fa-solid fa-house"></i>
+                        <span>بوابة الاستقبال</span>
+                    </button>
+
+                    <button id="btn-admin-access" onclick="handleAdminButtonClick()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800/90 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold border border-slate-700 hover:border-amber-400 transition-all shadow-sm group">
+                        <i id="admin-lock-icon" class="fa-solid fa-shield-halved text-amber-400 group-hover:text-white transition"></i>
+                        <span id="admin-btn-text">لوحة الإدارة</span>
+                        <span id="unread-badge" class="hidden bg-amber-500 text-navy-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         VIEW 1: MAIN RECEPTION PORTAL (بوابة الاستقبال الرئيسية)
+    ====================================================================== -->
+    <main id="portal-view" class="flex-grow">
+        
+        <!-- Formal Hero Section -->
+        <section class="official-pattern text-white py-12 sm:py-16 border-b border-slate-800">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 text-amber-400 text-xs sm:text-sm font-semibold mb-5">
+                    <i class="fa-solid fa-lock text-xs"></i>
+                    <span>نظام استقبال إلكتروني موثّق ومباشر للإدارة</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight mb-4">
+                    مرحباً بكم في منصة <span class="text-amber-400">المصطر</span>
+                </h2>
+                <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                    المنصة الرسمية لاستقطاب الكفاءات التدريسية والمهنية واستقبال طلبات إنجاز الأعمال. 
+                    يرجى اختيار الفئة المناسبة أدناه لتعبئة الاستمارة الرسمية وإرسال بياناتك بسرية تامة إلى إدارة المنصة.
+                </p>
+            </div>
+        </section>
+
+        <!-- Role Selection Cards -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 -mt-8 sm:-mt-10 pb-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                
+                <!-- Card 1: Teacher -->
+                <div id="card-teacher" onclick="selectRole('teacher')" class="role-card cursor-pointer bg-white rounded-2xl p-6 sm:p-7 shadow-md hover:shadow-xl border-2 border-slate-200 hover:border-navy-800 transition-all duration-200 flex flex-col justify-between group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-blue-50 rounded-bl-full -z-0 transition-transform group-hover:scale-110"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 rounded-2xl bg-navy-900 text-amber-400 flex items-center justify-center text-2xl mb-5 shadow-sm group-hover:bg-navy-800 transition">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-navy-900 mb-2">التسجيل كأستاذ</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            مخصص للأساتذة والمدربين والكوادر التعليمية الراغبين بتسجيل بياناتهم الرسمية ضمن قاعدة كفاءات المنصة.
+                        </p>
+                    </div>
+                    <div class="relative z-10 pt-4 border-t border-slate-100 flex items-center justify-between text-navy-800 font-bold text-sm">
+                        <span>فتح استمارة الأستاذ</span>
+                        <span class="w-8 h-8 rounded-full bg-slate-100 group-hover:bg-navy-900 group-hover:text-white flex items-center justify-center transition">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Worker -->
+                <div id="card-worker" onclick="selectRole('worker')" class="role-card cursor-pointer bg-white rounded-2xl p-6 sm:p-7 shadow-md hover:shadow-xl border-2 border-slate-200 hover:border-amber-600 transition-all duration-200 flex flex-col justify-between group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-amber-50 rounded-bl-full -z-0 transition-transform group-hover:scale-110"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 rounded-2xl bg-amber-600 text-white flex items-center justify-center text-2xl mb-5 shadow-sm group-hover:bg-amber-500 transition">
+                            <i class="fa-solid fa-helmet-safety"></i>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-extrabold text-navy-900">التسجيل كعامل / حرفي</h3>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            مخصص لأصحاب المهن والحرف والعمال المهرة (يشترط أن يكون العمر 18 عاماً فما فوق للتسجيل).
+                        </p>
+                    </div>
+                    <div class="relative z-10 pt-4 border-t border-slate-100 flex items-center justify-between text-amber-700 font-bold text-sm">
+                        <span>فتح استمارة العامل</span>
+                        <span class="w-8 h-8 rounded-full bg-amber-50 group-hover:bg-amber-600 group-hover:text-white flex items-center justify-center transition">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Work Request -->
+                <div id="card-client" onclick="selectRole('client')" class="role-card cursor-pointer bg-white rounded-2xl p-6 sm:p-7 shadow-md hover:shadow-xl border-2 border-slate-200 hover:border-emerald-700 transition-all duration-200 flex flex-col justify-between group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-50 rounded-bl-full -z-0 transition-transform group-hover:scale-110"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 rounded-2xl bg-emerald-800 text-white flex items-center justify-center text-2xl mb-5 shadow-sm group-hover:bg-emerald-700 transition">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-navy-900 mb-2">طلب إنجاز عمل</h3>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                            لديك عمل أو مشروع وتحتاج إلى كفاءة متخصصة لإنجازه؟ أرفق صور العمل وملاحظاتك وسنتواصل معك.
+                        </p>
+                    </div>
+                    <div class="relative z-10 pt-4 border-t border-slate-100 flex items-center justify-between text-emerald-800 font-bold text-sm">
+                        <span>تقديم طلب عمل</span>
+                        <span class="w-8 h-8 rounded-full bg-emerald-50 group-hover:bg-emerald-800 group-hover:text-white flex items-center justify-center transition">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Dynamic Form Container -->
+            <div id="form-container" class="hidden mt-10 max-w-3xl mx-auto fade-in">
+                <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                    
+                    <!-- Form Header -->
+                    <div id="form-header-banner" class="bg-navy-900 text-white px-6 sm:px-8 py-6 flex items-center justify-between border-b-4 border-amber-500">
+                        <div class="flex items-center gap-4">
+                            <div id="form-header-icon" class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-2xl text-amber-400">
+                                <i class="fa-solid fa-file-signature"></i>
+                            </div>
+                            <div>
+                                <h3 id="form-title" class="text-xl sm:text-2xl font-extrabold">استمارة التسجيل</h3>
+                                <p id="form-subtitle" class="text-slate-300 text-xs sm:text-sm mt-0.5">يرجى ملء جميع الحقول المطلوبة بدقة</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="closeForm()" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition" title="إغلاق الاستمارة">
+                            <i class="fa-solid fa-xmark text-lg"></i>
+                        </button>
+                    </div>
+
+                    <!-- Form Body -->
+                    <form id="intake-form" onsubmit="handleFormSubmit(event)" class="p-6 sm:p-8 space-y-6">
+                        <input type="hidden" id="role-type" value="">
+
+                        <!-- Validation Alert Box -->
+                        <div id="form-error-box" class="hidden p-4 rounded-xl bg-red-50 border-r-4 border-red-600 text-red-800 text-sm font-bold flex items-start gap-3">
+                            <i class="fa-solid fa-circle-exclamation text-lg mt-0.5 text-red-600"></i>
+                            <span id="form-error-text"></span>
+                        </div>
+
+                        <!-- Fields for Teacher & Worker -->
+                        <div id="person-fields" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <!-- Full Name -->
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-800 mb-2">
+                                        الاسم الكامل <span class="text-red-600">*</span>
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400">
+                                            <i class="fa-solid fa-user"></i>
+                                        </span>
+                                        <input type="text" id="input-fullname" placeholder="أدخل الاسم الثلاثي أو الكامل" class="w-full pr-10 pl-4 py-3 rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none transition text-sm font-medium">
+                                    </div>
+                                </div>
+
+                                <!-- Age -->
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-800 mb-2">
+                                        العمر (بالسنوات) <span class="text-red-600">*</span>
+                                        <span id="age-requirement-badge" class="hidden mr-1 text-xs font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-md">18 سنة فأكثر</span>
+                                    </label>
+                                    <div class="relative">
+                                        <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400">
+                                            <i class="fa-solid fa-calendar-days"></i>
+                                        </span>
+                                        <input type="number" id="input-age" min="10" max="90" placeholder="مثال: 25" oninput="validateWorkerAgeLive()" class="w-full pr-10 pl-4 py-3 rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none transition text-sm font-medium">
+                                    </div>
+                                    <p id="age-live-warning" class="hidden mt-1.5 text-xs font-bold text-red-600 flex items-center gap-1">
+                                        <i class="fa-solid fa-triangle-exclamation"></i>
+                                        <span>عذراً، يجب أن يكون عمر العامل 18 عاماً أو أكثر للتسجيل.</span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Common Fields: Governorate & Phone -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <!-- Governorate -->
+                            <div>
+                                <label class="block text-sm font-bold text-slate-800 mb-2">
+                                    المحافظة <span class="text-red-600">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 pointer-events-none">
+                                        <i class="fa-solid fa-location-dot"></i>
+                                    </span>
+                                    <select id="input-governorate" required class="w-full pr-10 pl-4 py-3 rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none transition text-sm font-medium bg-white">
+                                        <option value="" disabled selected>اختر المحافظة...</option>
+                                        <option value="بغداد">بغداد</option>
+                                        <option value="البصرة">البصرة</option>
+                                        <option value="نينوى (الموصل)">نينوى (الموصل)</option>
+                                        <option value="أربيل">أربيل</option>
+                                        <option value="النجف الأشرف">النجف الأشرف</option>
+                                        <option value="كربلاء المقدسة">كربلاء المقدسة</option>
+                                        <option value="بابل">بابل</option>
+                                        <option value="الأنبار">الأنبار</option>
+                                        <option value="ديالى">ديالى</option>
+                                        <option value="كركوك">كركوك</option>
+                                        <option value="ذي قار">ذي قار</option>
+                                        <option value="واسط">واسط</option>
+                                        <option value="ميسان">ميسان</option>
+                                        <option value="الديوانية (القادسية)">الديوانية (القادسية)</option>
+                                        <option value="المثنى">المثنى</option>
+                                        <option value="صلاح الدين">صلاح الدين</option>
+                                        <option value="السليمانية">السليمانية</option>
+                                        <option value="دهوك">دهوك</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Phone Number -->
+                            <div>
+                                <label class="block text-sm font-bold text-slate-800 mb-2">
+                                    رقم الهاتف للتواصل (يفضل واتساب) <span class="text-red-600">*</span>
+                                </label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </span>
+                                    <input type="tel" id="input-phone" required dir="ltr" placeholder="0770 000 0000" class="w-full pr-10 pl-4 py-3 rounded-xl border border-slate-300 focus:border-navy-800 focus:ring-2 focus:ring-navy-800/20 outline-none transition text-sm font-bold text-right">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Personal Photo Upload (For Teacher & Worker) -->
+                        <div id="personal-photo-section">
+                            <label class="block text-sm font-bold text-slate-800 mb-2">
+                                إرفاق صورة شخصية واضحة <span class="text-red-600">*</span>
+                            </label>
+                            <div class="border-2 border-dashed border-slate-300 hover:border-navy-800 rounded-2xl p-5 text-center bg-slate-50/70 transition cursor-pointer relative" onclick="document.getElementById('input-personal-photo').click()">
+                                <input type="file" id="input-personal-photo" accept="image/*" class="hidden" onchange="handlePersonalPhotoChange(event)">
+                                
+                                <div id="personal-photo-placeholder" class="space-y-2">
+                                    <div class="w-12 h-12 rounded-full bg-navy-900/10 text-navy-900 mx-auto flex items-center justify-center text-xl">
+                                        <i class="fa-solid fa-camera"></i>
+                                    </div>
+                                    <p class="text-sm font-bold text-slate-700">اضغط هنا لاختيار الصورة الشخصية</p>
+                                    <p class="text-xs text-slate-500">يُرجى إرفاق صورة شخصية حديثة وواضحة (JPG, PNG)</p>
+                                </div>
+
+                                <div id="personal-photo-preview-box" class="hidden flex-col items-center">
+                                    <img id="personal-photo-preview" src="" alt="معاينة الصورة الشخصية" class="w-32 h-32 object-cover rounded-2xl border-4 border-white shadow-md mb-2">
+                                    <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                                        <i class="fa-solid fa-check ml-1"></i> تم إرفاق الصورة بنجاح (اضغط للتغيير)
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Work Owner Specific Fields (Work Photos + Notes) -->
+                        <div id="client-fields" class="hidden space-y-5">
+                            <!-- Work Photos Upload -->
+                            <div>
+                                <label class="block text-sm font-bold text-slate-800 mb-2">
+                                    إرفاق صور العمل المطلوب إنجازه <span class="text-red-600">*</span>
+                                </label>
+                                <div class="border-2 border-dashed border-slate-300 hover:border-emerald-700 rounded-2xl p-5 text-center bg-slate-50/70 transition cursor-pointer" onclick="document.getElementById('input-work-photos').click()">
+                                    <input type="file" id="input-work-photos" accept="image/*" multiple class="hidden" onchange="handleWorkPhotosChange(event)">
+                                    <div class="w-12 h-12 rounded-full bg-emerald-800/10 text-emerald-800 mx-auto flex items-center justify-center text-xl mb-2">
+                                        <i class="fa-solid fa-images"></i>
+                                    </div>
+                                    <p class="text-sm font-bold text-slate-700">اضغط هنا لإرفاق صورة أو عدة صور للعمل</p>
+                                    <p class="text-xs text-slate-500">يمكنك تحديد أكثر من صورة لتوضيح تفاصيل الموقع أو العمل</p>
+                                </div>
+                                <!-- Multi-image Preview Grid -->
+                                <div id="work-photos-preview-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 mt-3"></div>
+                            </div>
+
+                            <!-- Detailed Notes -->
+                            <div>
+                                <label class="block text-sm font-bold text-slate-800 mb-2">
+                                    الملاحظات الخاصة وكيفية إنجاز العمل المطلوب <span class="text-red-600">*</span>
+                                </label>
+                                <textarea id="input-notes" rows="4" placeholder="اكتب هنا شرحاً مفصلاً عن العمل المطلوب، القياسات، المواصفات، والطريقة التي ترغب بإنجاز العمل بها..." class="w-full p-4 rounded-xl border border-slate-300 focus:border-emerald-700 focus:ring-2 focus:ring-emerald-700/20 outline-none transition text-sm font-medium leading-relaxed"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="pt-2">
+                            <button type="submit" id="btn-submit-form" class="w-full py-4 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-extrabold text-base shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2.5">
+                                <i class="fa-solid fa-paper-plane text-amber-400"></i>
+                                <span>إرسال الطلب بشكل رسمي وسري</span>
+                            </button>
+                        </div>
+
+                        <!-- Mandatory Privacy Notice -->
+                        <div class="p-4 rounded-xl bg-slate-100 border border-slate-200 flex items-start sm:items-center gap-3">
+                            <div class="w-9 h-9 rounded-lg bg-navy-900 text-amber-400 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-slate-700 leading-relaxed">
+                                جميع البيانات والصور المرفقة سرية تماماً وتُرسل مباشرة إلى إدارة منصة المصطر فقط، ولا يتم عرضها للعامة.
+                            </p>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <!-- Official Receipt / Confirmation Box (Shown after submission) -->
+            <div id="receipt-container" class="hidden mt-10 max-w-2xl mx-auto fade-in">
+                <div class="bg-white rounded-3xl shadow-xl border-2 border-emerald-600 overflow-hidden text-center p-8 sm:p-10">
+                    <div class="w-20 h-20 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center text-4xl mb-5 shadow-inner">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold mb-3">
+                        تم الاستلام والتوثيق بنجاح
+                    </span>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mb-3">شكراً لتواصلك مع منصة المصطر</h3>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                        تم استلام طلبك وحفظ جميع المرفقات بسرية تامة لدى إدارة المنصة. سيقوم فريقنا بمراجعة البيانات والتواصل معك عبر رقم الهاتف المسجل في أقرب وقت.
+                    </p>
+
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 max-w-md mx-auto mb-7 text-right space-y-2.5 text-sm">
+                        <div class="flex justify-between items-center border-b border-slate-200 pb-2">
+                            <span class="text-slate-500 font-semibold">رقم المتابعة الرسمي:</span>
+                            <span id="receipt-id" class="font-extrabold text-navy-900 font-mono text-base" dir="ltr">#MST-0000</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-slate-200 pb-2">
+                            <span class="text-slate-500 font-semibold">نوع الطلب:</span>
+                            <span id="receipt-type" class="font-bold text-amber-700">-</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-500 font-semibold">تاريخ ووقت الإرسال:</span>
+                            <span id="receipt-time" class="font-semibold text-slate-700 text-xs">-</span>
+                        </div>
+                    </div>
+
+                    <button onclick="resetPortal()" class="px-8 py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-md transition inline-flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>العودة إلى بوابة الاستقبال</span>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         VIEW 2: PRIVATE ADMIN DASHBOARD (لوحة التحكم الخاصة بالمدير)
+    ====================================================================== -->
+    <section id="admin-view" class="hidden flex-grow bg-slate-100 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+            
+            <!-- Dashboard Top Header -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-navy-900">لوحة التحكم الإدارية الخاصة</h2>
+                    </div>
+                    <p class="text-slate-500 text-xs sm:text-sm mt-1">إدارة ومراجعة طلبات الأساتذة والعمال وطلبات إنجاز الأعمال الواردة للمنصة</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button onclick="addSampleData()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-300 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-vial text-amber-600"></i>
+                        <span>إضافة بيانات تجريبية للمعاينة</span>
+                    </button>
+                    <button onclick="openChangePinModal()" class="px-3.5 py-2 rounded-xl bg-navy-900/5 hover:bg-navy-900/10 text-navy-900 text-xs font-bold border border-navy-900/15 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-key text-amber-600"></i>
+                        <span>تغيير الرمز السري</span>
+                    </button>
+                    <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold border border-red-200 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>قفل اللوحة</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Statistics Overview Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 mb-1">إجمالي الطلبات الواردة</p>
+                        <h3 id="stat-total" class="text-2xl sm:text-3xl font-extrabold text-navy-900">0</h3>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-slate-100 text-navy-900 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-folder-open"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 mb-1">الأساتذة المسجلون</p>
+                        <h3 id="stat-teachers" class="text-2xl sm:text-3xl font-extrabold text-blue-800">0</h3>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-800 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 mb-1">العمال والحرفيون</p>
+                        <h3 id="stat-workers" class="text-2xl sm:text-3xl font-extrabold text-amber-600">0</h3>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-helmet-safety"></i>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-slate-500 mb-1">طلبات إنجاز عمل</p>
+                        <h3 id="stat-clients" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0</h3>
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Tabs & Search Bar -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <!-- Tabs -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="setAdminFilter('all')" id="filter-all" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white transition">
+                        الكل
+                    </button>
+                    <button onclick="setAdminFilter('teacher')" id="filter-teacher" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        <i class="fa-solid fa-chalkboard-user ml-1 text-blue-700"></i> الأساتذة
+                    </button>
+                    <button onclick="setAdminFilter('worker')" id="filter-worker" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        <i class="fa-solid fa-helmet-safety ml-1 text-amber-600"></i> العمال
+                    </button>
+                    <button onclick="setAdminFilter('client')" id="filter-client" class="filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        <i class="fa-solid fa-briefcase ml-1 text-emerald-700"></i> طلبات العمل
+                    </button>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full lg:w-80">
+                    <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <input type="text" id="admin-search" oninput="renderAdminRecords()" placeholder="بحث بالاسم، المحافظة، رقم الهاتف..." class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-300 focus:border-navy-800 outline-none text-xs sm:text-sm font-medium">
+                </div>
+            </div>
+
+            <!-- Records Grid / List -->
+            <div id="admin-records-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Dynamic cards injected via JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="admin-empty-state" class="hidden bg-white rounded-2xl p-12 text-center border border-slate-200">
+                <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 mx-auto flex items-center justify-center text-2xl mb-4">
+                    <i class="fa-solid fa-inbox"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-slate-800 mb-1">لا توجد طلبات مطابقة حالياً</h3>
+                <p class="text-slate-500 text-sm mb-5">أي شخص يقوم بالتسجيل من بوابة الاستقبال ستظهر بياناته وصوره هنا مباشرة.</p>
+                <button onclick="addSampleData()" class="px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition">
+                    إضافة أمثلة تجريبية لرؤية شكل البيانات
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         MODALS (PIN Login, Change PIN, Lightbox Image Viewer, Delete Confirm)
+    ====================================================================== -->
+
+    <!-- 1. Admin PIN Login Modal -->
+    <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 fade-in">
+            <div class="flex justify-between items-start mb-5">
+                <div class="w-12 h-12 rounded-2xl bg-navy-900 text-amber-400 flex items-center justify-center text-xl shadow-sm">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <button onclick="closePinModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <h3 class="text-xl font-extrabold text-navy-900 mb-1">الدخول إلى لوحة الإدارة</h3>
+            <p class="text-slate-500 text-sm mb-5">هذه المنطقة مخصصة لإدارة منصة المصطر فقط. يرجى إدخال الرمز السري للمتابعة.</p>
+
+            <form onsubmit="verifyAdminPin(event)" class="space-y-4">
+                <div>
+                    <input type="password" id="pin-input" maxlength="12" placeholder="أدخل الرمز السري..." class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 focus:border-navy-900 outline-none text-center text-xl font-extrabold tracking-widest" required>
+                    <p id="pin-error" class="hidden text-red-600 text-xs font-bold mt-2 text-center">
+                        <i class="fa-solid fa-circle-exclamation ml-1"></i> الرمز السري غير صحيح، حاول مرة أخرى.
+                    </p>
+                </div>
+
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs flex items-center justify-between">
+                    <span><i class="fa-solid fa-circle-info ml-1 text-amber-600"></i> الرمز السري الافتراضي للمالك:</span>
+                    <span class="font-mono font-extrabold text-sm bg-white px-2 py-0.5 rounded border border-amber-300">1234</span>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm shadow-md transition">
+                    تأكيد الدخول
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Change PIN Modal -->
+    <div id="change-pin-modal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 fade-in">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-extrabold text-navy-900">تغيير الرمز السري للإدارة</h3>
+                <button onclick="document.getElementById('change-pin-modal').classList.add('hidden')" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="saveNewPin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">الرمز السري الجديد (4 أرقام أو أحرف على الأقل)</label>
+                    <input type="text" id="new-pin-input" minlength="4" maxlength="12" required placeholder="مثال: 5588" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-navy-900 outline-none text-center font-mono text-lg font-bold">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm transition">
+                    حفظ الرمز الجديد
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Image Lightbox Modal -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="relative max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="self-end mb-3 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-sm font-bold flex items-center gap-2 transition">
+                <i class="fa-solid fa-xmark"></i>
+                <span>إغلاق الصورة</span>
+            </button>
+            <img id="lightbox-img" src="" alt="عرض الصورة بالحجم الكامل" class="max-h-[80vh] w-auto rounded-2xl shadow-2xl border-2 border-white/20 object-contain">
+            <p id="lightbox-caption" class="text-white/90 text-sm font-bold mt-3 bg-white/10 px-4 py-1.5 rounded-full"></p>
+        </div>
+    </div>
+
+    <!-- 4. Custom Confirmation Modal (For Delete) -->
+    <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-navy-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 text-center fade-in">
+            <div class="w-14 h-14 rounded-full bg-red-100 text-red-600 mx-auto flex items-center justify-center text-2xl mb-4">
+                <i class="fa-solid fa-trash-can"></i>
+            </div>
+            <h3 class="text-lg font-extrabold text-navy-900 mb-2">حذف السجل نهائياً؟</h3>
+            <p class="text-slate-500 text-sm mb-6">هل أنت متأكد من حذف هذا الطلب وجميع صوره المرفقة؟ لا يمكن التراجع عن هذا الإجراء.</p>
+            <div class="flex gap-3">
+                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                    إلغاء
+                </button>
+                <button id="btn-confirm-delete" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm transition">
+                    نعم، حذف
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-5 left-5 z-50 bg-navy-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-bold fade-in">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-amber-400 text-lg"></i>
+        <span id="toast-msg"></span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-400 py-8 border-t border-slate-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-compass-drafting text-amber-500 text-lg"></i>
+                <span class="font-bold text-white">منصة المصطر</span>
+                <span>— البوابة الرسمية لتنظيم الأعمال والكفاءات المهنية</span>
+            </div>
+            <p class="text-slate-500">جميع الحقوق محفوظة © 2026 | نظام استقبال سري ومباشر</p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT APPLICATION LOGIC
+    ====================================================================== -->
+    <script>
+        // --- State & Storage Keys ---
+        const STORAGE_KEY_RECORDS = 'almastar_submissions_v1';
+        const STORAGE_KEY_PIN = 'almastar_admin_pin_v1';
+        
+        let submissions = [];
+        let isAdminAuthenticated = false;
+        let currentAdminFilter = 'all';
+        let personalPhotoBase64 = '';
+        let workPhotosBase64Array = [];
+        let recordIdToDelete = null;
+
+        // --- Initialize App ---
+        window.onload = function () {
+            loadSubmissions();
+            updateUnreadBadge();
+        };
+
+        function loadSubmissions() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_RECORDS);
+                submissions = raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                console.error('Error loading submissions:', e);
+                submissions = [];
+            }
+        }
+
+        function saveSubmissions() {
+            try {
+                localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(submissions));
+                updateUnreadBadge();
+            } catch (e) {
+                showToast('مساحة التخزين ممتلئة، يرجى حذف بعض الطلبات القديمة.', 'error');
+            }
+        }
+
+        function getAdminPin() {
+            return localStorage.getItem(STORAGE_KEY_PIN) || '1234';
+        }
+
+        // --- Image Compression Utility (Keeps storage fast and lightweight) ---
+        function compressImage(file, maxWidth = 800, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = (event) => {
+                    const img = new Image();
+                    img.src = event.target.result;
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = (err) => reject(err);
+                };
+                reader.onerror = (err) => reject(err);
+            });
+        }
+
+        // --- Portal Role Selection & Dynamic Form Configuration ---
+        function selectRole(role) {
+            // Reset receipt & errors
+            document.getElementById('receipt-container').classList.add('hidden');
+            hideFormError();
+            resetFormFields();
+
+            // Highlight selected card
+            document.querySelectorAll('.role-card').forEach(card => {
+                card.classList.remove('ring-4', 'ring-amber-500/40', 'border-navy-900');
+            });
+            document.getElementById(`card-${role}`).classList.add('ring-4', 'ring-amber-500/40', 'border-navy-900');
+
+            // Set hidden role
+            document.getElementById('role-type').value = role;
+
+            const formContainer = document.getElementById('form-container');
+            const formTitle = document.getElementById('form-title');
+            const formSubtitle = document.getElementById('form-subtitle');
+            const formHeaderIcon = document.getElementById('form-header-icon');
+            const personFields = document.getElementById('person-fields');
+            const personalPhotoSection = document.getElementById('personal-photo-section');
+            const clientFields = document.getElementById('client-fields');
+            const ageBadge = document.getElementById('age-requirement-badge');
+            const ageInput = document.getElementById('input-age');
+
+            if (role === 'teacher') {
+                formTitle.textContent = 'استمارة تسجيل أستاذ';
+                formSubtitle.textContent = 'يرجى إدخال البيانات الشخصية وإرفاق صورة شخصية واضحة';
+                formHeaderIcon.innerHTML = '<i class="fa-solid fa-chalkboard-user"></i>';
+                
+                personFields.classList.remove('hidden');
+                personalPhotoSection.classList.remove('hidden');
+                clientFields.classList.add('hidden');
+                ageBadge.classList.add('hidden');
+                ageInput.min = "18";
+            } 
+            else if (role === 'worker') {
+                formTitle.textContent = 'استمارة تسجيل عامل / حرفي';
+                formSubtitle.textContent = 'يشترط أن يكون عمر المتقدم 18 عاماً أو أكثر';
+                formHeaderIcon.innerHTML = '<i class="fa-solid fa-helmet-safety"></i>';
+                
+                personFields.classList.remove('hidden');
+                personalPhotoSection.classList.remove('hidden');
+                clientFields.classList.add('hidden');
+                ageBadge.classList.remove('hidden');
+                ageInput.min = "18";
+            } 
+            else if (role === 'client') {
+                formTitle.textContent = 'استمارة طلب إنجاز عمل';
+                formSubtitle.textContent = 'أرفق صور العمل واكتب ملاحظاتك التفصيلية وسيتم التواصل معك';
+                formHeaderIcon.innerHTML = '<i class="fa-solid fa-briefcase"></i>';
+                
+                personFields.classList.add('hidden');
+                personalPhotoSection.classList.add('hidden');
+                clientFields.classList.remove('hidden');
+            }
+
+            formContainer.classList.remove('hidden');
+            formContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function closeForm() {
+            document.getElementById('form-container').classList.add('hidden');
+            document.querySelectorAll('.role-card').forEach(card => {
+                card.classList.remove('ring-4', 'ring-amber-500/40', 'border-navy-900');
+            });
+        }
+
+        function resetFormFields() {
+            document.getElementById('intake-form').reset();
+            personalPhotoBase64 = '';
+            workPhotosBase64Array = [];
+            
+            document.getElementById('personal-photo-placeholder').classList.remove('hidden');
+            document.getElementById('personal-photo-preview-box').classList.add('hidden');
+            document.getElementById('personal-photo-preview-box').classList.remove('flex');
+            document.getElementById('work-photos-preview-grid').innerHTML = '';
+            document.getElementById('age-live-warning').classList.add('hidden');
+        }
+
+        // --- Live Age Check for Worker ---
+        function validateWorkerAgeLive() {
+            const role = document.getElementById('role-type').value;
+            const ageVal = parseInt(document.getElementById('input-age').value, 10);
+            const warningEl = document.getElementById('age-live-warning');
+
+            if (role === 'worker' && !isNaN(ageVal) && ageVal < 18) {
+                warningEl.classList.remove('hidden');
+            } else {
+                warningEl.classList.add('hidden');
+            }
+        }
+
+        // --- File Upload Handlers ---
+        async function handlePersonalPhotoChange(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            try {
+                const compressed = await compressImage(file, 700, 0.75);
+                personalPhotoBase64 = compressed;
+
+                document.getElementById('personal-photo-preview').src = compressed;
+                document.getElementById('personal-photo-placeholder').classList.add('hidden');
+                const previewBox = document.getElementById('personal-photo-preview-box');
+                previewBox.classList.remove('hidden');
+                previewBox.classList.add('flex');
+            } catch (err) {
+                showFormError('حدث خطأ أثناء معالجة الصورة، يرجى اختيار صورة أخرى.');
+            }
+        }
+
+        async function handleWorkPhotosChange(event) {
+            const files = Array.from(event.target.files);
+            if (!files.length) return;
+
+            const grid = document.getElementById('work-photos-preview-grid');
+            
+            for (const file of files.slice(0, 6)) { // Limit up to 6 photos per submission
+                try {
+                    const compressed = await compressImage(file, 800, 0.72);
+                    workPhotosBase64Array.push(compressed);
+                } catch (err) {
+                    console.error(err);
+                }
+            }
+            renderWorkPhotosGrid();
+        }
+
+        function renderWorkPhotosGrid() {
+            const grid = document.getElementById('work-photos-preview-grid');
+            grid.innerHTML = workPhotosBase64Array.map((src, idx) => `
+                <div class="relative group rounded-xl overflow-hidden border border-slate-200 aspect-square shadow-sm">
+                    <img src="${src}" class="w-full h-full object-cover">
+                    <button type="button" onclick="removeWorkPhoto(${idx})" class="absolute top-1.5 left-1.5 w-6 h-6 rounded-full bg-red-600 text-white text-xs flex items-center justify-center shadow hover:bg-red-700">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function removeWorkPhoto(index) {
+            workPhotosBase64Array.splice(index, 1);
+            renderWorkPhotosGrid();
+        }
+
+        // --- Form Validation & Submission ---
+        function showFormError(msg) {
+            const box = document.getElementById('form-error-box');
+            document.getElementById('form-error-text').textContent = msg;
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideFormError() {
+            document.getElementById('form-error-box').classList.add('hidden');
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            hideFormError();
+
+            const role = document.getElementById('role-type').value;
+            const governorate = document.getElementById('input-governorate').value.trim();
+            const phone = document.getElementById('input-phone').value.trim();
+
+            if (!governorate || !phone) {
+                showFormError('يرجى اختيار المحافظة وإدخال رقم الهاتف بشكل صحيح.');
+                return;
+            }
+
+            let newRecord = {
+                id: 'MST-' + Math.floor(1000 + Math.random() * 9000),
+                role: role,
+                governorate: governorate,
+                phone: phone,
+                status: 'جديد',
+                createdAt: new Date().toLocaleString('ar-IQ', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+
+            if (role === 'teacher' || role === 'worker') {
+                const fullName = document.getElementById('input-fullname').value.trim();
+                const age = parseInt(document.getElementById('input-age').value, 10);
+
+                if (!fullName) {
+                    showFormError('يرجى إدخال الاسم الكامل.');
+                    return;
+                }
+                if (isNaN(age) || age < 15 || age > 95) {
+                    showFormError('يرجى إدخال العمر بشكل صحيح.');
+                    return;
+                }
+                // STRICT 18+ validation for Worker
+                if (role === 'worker' && age < 18) {
+                    showFormError('عذراً، يجب أن يكون عمر العامل 18 عاماً أو أكثر للتسجيل في منصة المصطر.');
+                    return;
+                }
+                if (!personalPhotoBase64) {
+                    showFormError('يرجى إرفاق صورة شخصية واضحة لإكمال التسجيل.');
+                    return;
+                }
+
+                newRecord.fullName = fullName;
+                newRecord.age = age;
+                newRecord.photos = [personalPhotoBase64];
+                newRecord.notes = '';
+            } 
+            else if (role === 'client') {
+                const notes = document.getElementById('input-notes').value.trim();
+
+                if (workPhotosBase64Array.length === 0) {
+                    showFormError('يرجى إرفاق صورة واحدة على الأقل للعمل المطلوب إنجازه.');
+                    return;
+                }
+                if (!notes) {
+                    showFormError('يرجى كتابة الملاحظات وتفاصيل كيفية إنجاز العمل المطلوب.');
+                    return;
+                }
+
+                newRecord.fullName = 'صاحب طلب عمل';
+                newRecord.age = null;
+                newRecord.photos = [...workPhotosBase64Array];
+                newRecord.notes = notes;
+            }
+
+            // Save to storage (prepend newest)
+            submissions.unshift(newRecord);
+            saveSubmissions();
+
+            // Show Receipt
+            const roleLabels = {
+                teacher: 'تسجيل أستاذ',
+                worker: 'تسجيل عامل / حرفي',
+                client: 'طلب إنجاز عمل'
+            };
+
+            document.getElementById('receipt-id').textContent = '#' + newRecord.id;
+            document.getElementById('receipt-type').textContent = roleLabels[role];
+            document.getElementById('receipt-time').textContent = newRecord.createdAt;
+
+            document.getElementById('form-container').classList.add('hidden');
+            document.getElementById('receipt-container').classList.remove('hidden');
+            document.getElementById('receipt-container').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetPortal() {
+            document.getElementById('receipt-container').classList.add('hidden');
+            closeForm();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- Navigation & Admin Authentication ---
+        function switchView(viewName) {
+            const portalView = document.getElementById('portal-view');
+            const adminView = document.getElementById('admin-view');
+            const btnBackPortal = document.getElementById('btn-back-portal');
+
+            if (viewName === 'portal') {
+                portalView.classList.remove('hidden');
+                adminView.classList.add('hidden');
+                btnBackPortal.classList.add('hidden');
+                btnBackPortal.classList.remove('flex');
+            } else if (viewName === 'admin') {
+                portalView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                btnBackPortal.classList.remove('hidden');
+                btnBackPortal.classList.add('flex');
+                renderAdminDashboard();
+            }
+        }
+
+        function handleAdminButtonClick() {
+            if (isAdminAuthenticated) {
+                switchView('admin');
+            } else {
+                document.getElementById('pin-error').classList.add('hidden');
+                document.getElementById('pin-input').value = '';
+                document.getElementById('pin-modal').classList.remove('hidden');
+                setTimeout(() => document.getElementById('pin-input').focus(), 100);
+            }
+        }
+
+        function closePinModal() {
+            document.getElementById('pin-modal').classList.add('hidden');
+        }
+
+        function verifyAdminPin(event) {
+            event.preventDefault();
+            const entered = document.getElementById('pin-input').value.trim();
+            if (entered === getAdminPin()) {
+                isAdminAuthenticated = true;
+                closePinModal();
+                document.getElementById('admin-lock-icon').className = 'fa-solid fa-unlock-keyhole text-emerald-400';
+                switchView('admin');
+                showToast('تم تسجيل الدخول إلى لوحة الإدارة بنجاح');
+            } else {
+                document.getElementById('pin-error').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            document.getElementById('admin-lock-icon').className = 'fa-solid fa-shield-halved text-amber-400';
+            switchView('portal');
+            showToast('تم قفل لوحة الإدارة');
+        }
+
+        function openChangePinModal() {
+            document.getElementById('new-pin-input').value = '';
+            document.getElementById('change-pin-modal').classList.remove('hidden');
+        }
+
+        function saveNewPin(event) {
+            event.preventDefault();
+            const newPin = document.getElementById('new-pin-input').value.trim();
+            if (newPin.length >= 4) {
+                localStorage.setItem(STORAGE_KEY_PIN, newPin);
+                document.getElementById('change-pin-modal').classList.add('hidden');
+                showToast('تم تحديث الرمز السري بنجاح');
+            }
+        }
+
+        // --- Admin Dashboard Rendering & Actions ---
+        function updateUnreadBadge() {
+            const newCount = submissions.filter(s => s.status === 'جديد').length;
+            const badge = document.getElementById('unread-badge');
+            if (newCount > 0) {
+                badge.textContent = newCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function renderAdminDashboard() {
+            // Update stats
+            document.getElementById('stat-total').textContent = submissions.length;
+            document.getElementById('stat-teachers').textContent = submissions.filter(s => s.role === 'teacher').length;
+            document.getElementById('stat-workers').textContent = submissions.filter(s => s.role === 'worker').length;
+            document.getElementById('stat-clients').textContent = submissions.filter(s => s.role === 'client').length;
+
+            renderAdminRecords();
+        }
+
+        function setAdminFilter(filter) {
+            currentAdminFilter = filter;
+            document.querySelectorAll('.filter-tab').forEach(btn => {
+                btn.className = 'filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+            });
+            document.getElementById(`filter-${filter}`).className = 'filter-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-white transition';
+            renderAdminRecords();
+        }
+
+        function renderAdminRecords() {
+            const container = document.getElementById('admin-records-container');
+            const emptyState = document.getElementById('admin-empty-state');
+            const searchQuery = document.getElementById('admin-search').value.trim().toLowerCase();
+
+            const filtered = submissions.filter(item => {
+                const matchesRole = currentAdminFilter === 'all' || item.role === currentAdminFilter;
+                const matchesSearch = !searchQuery || 
+                    (item.fullName && item.fullName.toLowerCase().includes(searchQuery)) ||
+                    (item.governorate && item.governorate.toLowerCase().includes(searchQuery)) ||
+                    (item.phone && item.phone.includes(searchQuery)) ||
+                    (item.id && item.id.toLowerCase().includes(searchQuery)) ||
+                    (item.notes && item.notes.toLowerCase().includes(searchQuery));
+                return matchesRole && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            const roleMeta = {
+                teacher: {
+                    label: 'أستاذ',
+                    badgeClass: 'bg-blue-100 text-blue-900 border-blue-200',
+                    icon: 'fa-chalkboard-user'
+                },
+                worker: {
+                    label: 'عامل / حرفي',
+                    badgeClass: 'bg-amber-100 text-amber-900 border-amber-200',
+                    icon: 'fa-helmet-safety'
+                },
+                client: {
+                    label: 'طلب إنجاز عمل',
+                    badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-200',
+                    icon: 'fa-briefcase'
+                }
+            };
+
+            const statusColors = {
+                'جديد': 'bg-amber-500 text-white',
+                'قيد المراجعة': 'bg-blue-600 text-white',
+                'تم التواصل': 'bg-emerald-600 text-white'
+            };
+
+            container.innerHTML = filtered.map(item => {
+                const meta = roleMeta[item.role];
+                const cleanPhone = item.phone.replace(/\s+/g, '').replace(/^0/, '964');
+                const waUrl = `https://wa.me/${cleanPhone}`;
+
+                const photosHtml = (item.photos || []).map((imgSrc, idx) => `
+                    <div onclick="openLightbox('${imgSrc}', '${item.fullName} - ${meta.label}')" class="cursor-pointer relative group rounded-xl overflow-hidden border border-slate-200 w-20 h-20 sm:w-24 sm:h-24 shrink-0 shadow-sm">
+                        <img src="${imgSrc}" alt="مرفق" class="w-full h-full object-cover group-hover:scale-105 transition">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center text-white text-xs transition">
+                            <i class="fa-solid fa-magnifying-glass-plus text-base"></i>
+                        </div>
+                    </div>
+                `).join('');
+
+                return `
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 hover:border-slate-300 transition flex flex-col justify-between gap-4">
+                    <div>
+                        <!-- Top Meta Row -->
+                        <div class="flex items-start justify-between gap-2 pb-3.5 border-b border-slate-100">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="px-3 py-1 rounded-lg text-xs font-extrabold border ${meta.badgeClass} flex items-center gap-1.5">
+                                    <i class="fa-solid ${meta.icon}"></i>
+                                    <span>${meta.label}</span>
+                                </span>
+                                <span class="text-xs font-mono font-bold text-slate-400">#${item.id}</span>
+                            </div>
+
+                            <!-- Status Dropdown -->
+                            <select onchange="updateRecordStatus('${item.id}', this.value)" class="text-xs font-bold px-2.5 py-1 rounded-lg outline-none cursor-pointer ${statusColors[item.status] || 'bg-slate-700 text-white'}">
+                                <option value="جديد" ${item.status === 'جديد' ? 'selected' : ''} class="bg-white text-slate-900">جديد</option>
+                                <option value="قيد المراجعة" ${item.status === 'قيد المراجعة' ? 'selected' : ''} class="bg-white text-slate-900">قيد المراجعة</option>
+                                <option value="تم التواصل" ${item.status === 'تم التواصل' ? 'selected' : ''} class="bg-white text-slate-900">تم التواصل</option>
+                            </select>
+                        </div>
+
+                        <!-- Main Info -->
+                        <div class="mt-4 flex gap-4 items-start">
+                            <div class="flex-grow space-y-2">
+                                ${item.role !== 'client' ? `
+                                    <h4 class="text-lg font-extrabold text-navy-900">${escapeHtml(item.fullName)}</h4>
+                                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-600 font-semibold">
+                                        <span><i class="fa-solid fa-calendar-days text-slate-400 ml-1"></i> العمر: <strong class="text-slate-900">${item.age} سنة</strong></span>
+                                        <span><i class="fa-solid fa-location-dot text-amber-600 ml-1"></i> ${escapeHtml(item.governorate)}</span>
+                                    </div>
+                                ` : `
+                                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-600 font-semibold">
+                                        <span><i class="fa-solid fa-location-dot text-amber-600 ml-1"></i> المحافظة: <strong class="text-slate-900">${escapeHtml(item.governorate)}</strong></span>
+                                    </div>
+                                `}
+
+                                <div class="text-xs sm:text-sm font-bold text-navy-800 flex items-center gap-1.5 pt-1">
+                                    <i class="fa-solid fa-phone text-slate-400"></i>
+                                    <span dir="ltr">${escapeHtml(item.phone)}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notes (For Client Work Request) -->
+                        ${item.notes ? `
+                            <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                <span class="block text-[11px] font-extrabold text-slate-400 mb-1">تفاصيل وملاحظات العمل المطلوب:</span>
+                                ${escapeHtml(item.notes)}
+                            </div>
+                        ` : ''}
+
+                        <!-- Attached Photos -->
+                        <div class="mt-4">
+                            <span class="block text-[11px] font-bold text-slate-400 mb-2">
+                                ${item.role === 'client' ? 'صور العمل المرفقة (اضغط للتكبير):' : 'الصورة الشخصية المرفقة (اضغط للتكبير):'}
+                            </span>
+                            <div class="flex gap-2.5 overflow-x-auto pb-1">
+                                ${photosHtml}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Footer Actions -->
+                    <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
+                        <span class="text-[11px] text-slate-400 font-medium">
+                            <i class="fa-regular fa-clock ml-1"></i>${item.createdAt}
+                        </span>
+
+                        <div class="flex items-center gap-2">
+                            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>واتساب</span>
+                            </a>
+                            <a href="tel:${escapeHtml(item.phone)}" class="px-3 py-1.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold flex items-center gap-1.5 transition shadow-sm">
+                                <i class="fa-solid fa-phone"></i>
+                                <span>اتصال</span>
+                            </a>
+                            <button onclick="askDeleteRecord('${item.id}')" class="w-8 h-8 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 flex items-center justify-center transition" title="حذف السجل">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function updateRecordStatus(id, newStatus) {
+            const idx = submissions.findIndex(s => s.id === id);
+            if (idx !== -1) {
+                submissions[idx].status = newStatus;
+                saveSubmissions();
+                renderAdminRecords();
+                showToast(`تم تحديث حالة الطلب إلى "${newStatus}"`);
+            }
+        }
+
+        function askDeleteRecord(id) {
+            recordIdToDelete = id;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+            document.getElementById('btn-confirm-delete').onclick = confirmDeleteRecord;
+        }
+
+        function closeConfirmModal() {
+            recordIdToDelete = null;
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+
+        function confirmDeleteRecord() {
+            if (!recordIdToDelete) return;
+            submissions = submissions.filter(s => s.id !== recordIdToDelete);
+            saveSubmissions();
+            closeConfirmModal();
+            renderAdminDashboard();
+            showToast('تم حذف السجل بنجاح');
+        }
+
+        // --- Lightbox Viewer ---
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption || '';
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+        // --- Demo Data Generator (Helps owner preview dashboard immediately) ---
+        function createPlaceholderAvatar(text, bgColor) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 300;
+            canvas.height = 300;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = bgColor;
+            ctx.fillRect(0, 0, 300, 300);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 28px Cairo, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(text, 150, 150);
+            return canvas.toDataURL('image/jpeg', 0.8);
+        }
+
+        function addSampleData() {
+            const samples = [
+                {
+                    id: 'MST-1042',
+                    role: 'teacher',
+                    fullName: 'أ. علي عبد الكريم الساعدي',
+                    age: 34,
+                    governorate: 'بغداد',
+                    phone: '07712345678',
+                    photos: [createPlaceholderAvatar('صورة الأستاذ', '#1E3A8A')],
+                    notes: '',
+                    status: 'جديد',
+                    createdAt: new Date().toLocaleString('ar-IQ', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+                },
+                {
+                    id: 'MST-2089',
+                    role: 'worker',
+                    fullName: 'حسين جاسم محمد',
+                    age: 26,
+                    governorate: 'البصرة',
+                    phone: '07809876543',
+                    photos: [createPlaceholderAvatar('صورة العامل', '#B45309')],
+                    notes: '',
+                    status: 'قيد المراجعة',
+                    createdAt: new Date().toLocaleString('ar-IQ', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+                },
+                {
+                    id: 'MST-3095',
+                    role: 'client',
+                    fullName: 'صاحب طلب عمل',
+                    age: null,
+                    governorate: 'كربلاء المقدسة',
+                    phone: '07723456789',
+                    photos: [createPlaceholderAvatar('صورة موقع العمل', '#065F46')],
+                    notes: 'مطلوب صيانة وتأسيس منظومة كهرباء متكاملة لمنزل قيد الإنشاء مساحة 200 متر وفق المخطط المرفق وبإشراف هندسي.',
+                    status: 'جديد',
+                    createdAt: new Date().toLocaleString('ar-IQ', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+                }
+            ];
+
+            submissions = [...samples, ...submissions];
+            saveSubmissions();
+            renderAdminDashboard();
+            showToast('تمت إضافة 3 نماذج تجريبية للمعاينة');
+        }
+
+        // --- Utility Functions ---
+        function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-msg').textContent = message;
+
+            icon.className = type === 'error' 
+                ? 'fa-solid fa-circle-exclamation text-red-400 text-lg' 
+                : 'fa-solid fa-circle-check text-amber-400 text-lg';
+
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
